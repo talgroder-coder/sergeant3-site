@@ -4,316 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergeant 3</title>
-<meta name="description" content="A platoon sergeant's story of October 7 and the war that followed. An animated series and a book by Tal Groder.">
+<meta name="description" content="Sergeant 3. A platoon sergeant's story of October 7 and the war that followed. Coming 2027.">
 <meta property="og:title" content="Sergeant 3">
-<meta property="og:description" content="A platoon sergeant's story of October 7 and the war that followed.">
-<meta property="og:image" content="https://sergeant3.com/assets/key-art.jpg">
+<meta property="og:description" content="A platoon sergeant's story of October 7 and the war that followed. Coming 2027.">
 <meta name="theme-color" content="#1c2013">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=League+Gothic&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=League+Gothic&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --night: #1c2013;
-    --olive: #2f3521;
-    --sand: #e6d9b8;
-    --dust: #a8996f;
-    --tube: #3d8fcc;
-    --dusk: #8a5a3a;
-  }
+  :root { --night: #1c2013; --sand: #e6d9b8; --dust: #a8996f; --tube: #3d8fcc; }
   * { box-sizing: border-box; }
-  html { background: var(--night); scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--sand); }
   body {
-    margin: 0;
-    background: var(--night);
-    color: var(--sand);
-    font-family: "Literata", Georgia, serif;
-    font-size: 1.125rem;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--tube); outline-offset: 3px; }
-
-  /* ---------- top bar ---------- */
-  .bar {
-    position: fixed; inset: 0 0 auto 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: .9rem 1.5rem;
-    background: linear-gradient(rgba(20,23,13,.85), rgba(20,23,13,0));
-  }
-  .bar .mark {
-    font-family: "Big Shoulders Display", Impact, sans-serif;
-    font-weight: 900; font-size: 1.35rem; letter-spacing: .02em; text-decoration: none;
-  }
-  .bar nav { display: flex; gap: 1.5rem; font-size: .95rem; }
-  .bar nav a { text-decoration: none; opacity: .85; }
-  .bar nav a:hover { opacity: 1; }
-  @media (max-width: 640px) { .bar nav { display: none; } }
-
-  /* ---------- hero / key art ---------- */
-  .hero {
-    position: relative;
     min-height: 100svh;
-    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-    text-align: center;
-    padding: 6rem 1.5rem 4.5rem;
-    overflow: hidden;
-    /* Placeholder dusk-over-the-dunes. Drop the real key art into assets/key-art.jpg and it covers this. */
-    background:
-      linear-gradient(to bottom, rgba(28,32,19,.15) 0%, rgba(28,32,19,.35) 55%, var(--night) 100%),
-      url("assets/key-art.jpg") center 30% / cover no-repeat,
-      radial-gradient(120% 70% at 50% 100%, #6e5a39 0%, #4a4128 35%, transparent 70%),
-      linear-gradient(to bottom, #2a2f3a 0%, #5b4a3c 45%, var(--dusk) 62%, #3a3a24 63%, var(--olive) 100%);
-  }
-  .hero .eyebrow-credit {
-    margin: 0 0 1rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem 1.5rem;
     font-family: "League Gothic", "Arial Narrow", sans-serif;
-    font-size: 1.35rem; letter-spacing: .12em; color: var(--sand); opacity: .9;
+    background:
+      radial-gradient(70% 55% at 50% 45%, rgba(110,90,57,.35), transparent 70%),
+      var(--night);
   }
-  .hero h1 {
+  /* Vertical 9:16 intro. Put the file at assets/intro.mp4 (still frame: assets/intro-poster.jpg). */
+  .player {
+    position: relative;
+    height: min(68svh, calc((100vw - 2rem) * 16 / 9));
+    aspect-ratio: 9 / 16;
+    background: #0f120a;
+    border: 1px solid rgba(230,217,184,.15);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+  .player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .player .soon {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
+    background: radial-gradient(80% 50% at 50% 55%, rgba(61,143,204,.14), transparent 70%), #0f120a;
+    color: var(--dust);
+  }
+  .player .ring {
+    width: 4.5rem; height: 4.5rem; border-radius: 50%;
+    border: 2px solid var(--sand); color: var(--sand); display: grid; place-items: center;
+  }
+  .player .ring svg { width: 1.8rem; height: 1.8rem; margin-left: .25rem; }
+  .player .soon span { font-size: 1.4rem; letter-spacing: .08em; }
+  .player.has-video .soon { display: none; }
+
+  h1 {
     margin: 0;
     font-family: "Big Shoulders Display", Impact, sans-serif;
     font-weight: 900;
-    font-size: clamp(5rem, 20vw, 15rem);
-    line-height: .8;
-    letter-spacing: -.01em;
-    text-shadow: 0 6px 40px rgba(0,0,0,.45);
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: .85;
+    text-align: center;
   }
-  .hero h1 .three { color: var(--sand); }
-  .hero .tagline {
-    margin: 2.4rem auto 0;
-    max-width: 32ch;
-    font-style: italic; font-size: 1.3rem; line-height: 1.45;
+  .coming {
+    margin: -.6rem 0 0;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    letter-spacing: .14em;
+    color: var(--sand);
   }
-  .hero .actions {
-    margin-top: 2rem;
-    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: center;
+  .coming::before, .coming::after {
+    content: ""; display: inline-block; width: 2.2rem; height: 3px;
+    background: var(--tube); vertical-align: middle; margin: 0 .8rem;
   }
-  .btn-play {
-    display: inline-flex; align-items: center; gap: .7rem;
-    padding: .85rem 1.6rem .85rem 1.2rem;
-    background: var(--sand); color: var(--night);
-    border: 0; border-radius: 999px;
-    font: 600 1rem/1 "Literata", Georgia, serif;
-    text-decoration: none; cursor: pointer;
-  }
-  .btn-play svg { width: 1.3rem; height: 1.3rem; }
-  .btn-play:hover { background: #fff; }
-  .release {
-    font-family: "League Gothic", "Arial Narrow", sans-serif;
-    font-size: 1.6rem; letter-spacing: .08em;
-  }
-
-  /* ---------- sections ---------- */
-  section.block { padding: 6rem 1.5rem; }
-  .inner { max-width: 68rem; margin: 0 auto; }
-  .narrow { max-width: 40rem; margin: 0 auto; }
-  h2 {
-    margin: 0 0 1.5rem;
-    font-family: "Big Shoulders Display", Impact, sans-serif;
-    font-weight: 900; font-size: clamp(2.5rem, 6vw, 4rem); line-height: .95;
-  }
-  p { margin: 0 0 1.2rem; }
-
-  /* trailer */
-  #trailer { background: var(--night); }
-  .player {
-    position: relative;
-    max-width: 60rem; margin: 0 auto;
-    aspect-ratio: 16 / 9;          /* change to 9 / 16 for a vertical intro */
-    background: #0f120a;
-    border: 1px solid rgba(230,217,184,.15);
-    overflow: hidden;
-  }
-  .player video { width: 100%; height: 100%; display: block; object-fit: cover; background: #0f120a; }
-  .player .soon {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
-    text-align: center; color: var(--dust);
-    background:
-      radial-gradient(80% 60% at 50% 60%, rgba(61,143,204,.12), transparent 70%),
-      #0f120a;
-  }
-  .player .soon .play-ring {
-    width: 5rem; height: 5rem; border-radius: 50%;
-    border: 2px solid var(--sand); display: grid; place-items: center; color: var(--sand);
-  }
-  .player .soon .play-ring svg { width: 2rem; height: 2rem; margin-left: .3rem; }
-  .player .soon span { font-family: "League Gothic", "Arial Narrow", sans-serif; font-size: 1.5rem; letter-spacing: .08em; }
-  .player.has-video .soon { display: none; }
-
-  /* story */
-  #story { background: var(--olive); }
-  #story .lede { font-size: 1.35rem; line-height: 1.55; }
-
-  /* the platoon */
-  #platoon { background: var(--night); }
-  .cast {
-    display: grid; gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    margin-top: 2.5rem;
-  }
-  .cast figure { margin: 0; }
-  .cast .portrait {
-    aspect-ratio: 3 / 4;
-    background: linear-gradient(to bottom, #3a4128, #232816);
-    border-bottom: 4px solid var(--dust);
-    overflow: hidden;
-  }
-  .cast .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cast figure.lead .portrait { border-bottom-color: var(--tube); }
-  .cast figcaption { padding-top: .8rem; }
-  .cast figcaption b {
-    display: block;
-    font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.1;
-  }
-  .cast figcaption span { color: var(--dust); font-size: 1rem; }
-
-  /* formats */
-  #formats { background: var(--olive); }
-  .formats { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .formats h3 {
-    margin: 0 0 .5rem;
-    font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 700; font-size: 2rem;
-  }
-  .formats p { color: var(--sand); opacity: .9; }
-
-  /* billing block */
-  footer {
-    padding: 5rem 1.5rem 3rem; text-align: center; background: var(--night);
-  }
-  .billing {
-    max-width: 52rem; margin: 0 auto;
-    font-family: "League Gothic", "Arial Narrow", sans-serif;
-    color: var(--dust);
-    font-size: 1.15rem; line-height: 1.35; letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-  .billing .title-line {
-    display: block; margin: .6rem 0;
-    font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900;
-    font-size: 3rem; letter-spacing: 0; text-transform: none; color: var(--sand);
-  }
-  .billing small { font-size: .85em; }
-  .legal { margin-top: 2.5rem; font-size: .85rem; color: var(--dust); }
+  footer { margin-top: auto; padding-top: 1rem; font-family: Georgia, serif; font-size: .8rem; color: var(--dust); }
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <a class="mark" href="#top">Sergeant 3</a>
-  <nav aria-label="Sections">
-    <a href="#trailer">Trailer</a>
-    <a href="#story">Story</a>
-    <a href="#platoon">The platoon</a>
-    <a href="#formats">Series &amp; book</a>
-  </nav>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <p class="eyebrow-credit">A Tal Groder story</p>
-    <h1>Sergeant <span class="three">3</span></h1>
-    <p class="tagline">Thirty strangers. One platoon. October 7 and the war that followed.</p>
-    <div class="actions">
-      <a class="btn-play" href="#trailer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
-        Watch the intro
-      </a>
-      <span class="release">Coming 2027</span>
+  <div class="player" id="player">
+    <video id="intro" controls playsinline preload="metadata" poster="assets/intro-poster.jpg">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <div class="soon" aria-hidden="true">
+      <div class="ring"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></div>
+      <span>Intro coming soon</span>
     </div>
-  </section>
-
-  <section class="block" id="trailer" aria-labelledby="trailer-h">
-    <div class="inner">
-      <h2 id="trailer-h" class="narrow" style="text-align:center;margin-bottom:2.5rem">The intro</h2>
-      <!-- Put the intro video at assets/intro.mp4 (and a still at assets/intro-poster.jpg).
-           The player shows itself as soon as the file exists. -->
-      <div class="player" id="player">
-        <video id="intro" controls playsinline preload="metadata" poster="assets/intro-poster.jpg">
-          <source src="assets/intro.mp4" type="video/mp4">
-        </video>
-        <div class="soon" aria-hidden="true">
-          <div class="play-ring"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></div>
-          <span>Intro coming soon</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="story" aria-labelledby="story-h">
-    <div class="narrow">
-      <h2 id="story-h">The story</h2>
-      <p class="lede">October 7, 2023. Tal Groder wakes up in a kibbutz on the Lebanese border, with a Hezbollah outpost outside the bedroom window. By nightfall he is at the army depot, loading magazines by hand and asking when the rifles will show up.</p>
-      <p>For the months that followed he was Samal 3, Hebrew for the sergeant of Platoon 3: a reserve infantry platoon he had served in for almost twenty years.</p>
-      <p>This is their story, told the way soldiers tell it to each other. Honest, heavy, and funny whenever it can be.</p>
-    </div>
-  </section>
-
-  <section class="block" id="platoon" aria-labelledby="platoon-h">
-    <div class="inner">
-      <h2 id="platoon-h">The platoon</h2>
-      <div class="cast">
-        <figure class="lead">
-          <div class="portrait"><img src="assets/cast/sergeant3.png" alt="Sergeant 3 in full gear" onerror="this.remove()"></div>
-          <figcaption><b>Sergeant 3</b><span>The platoon sergeant. Feels too old for this. Does it anyway.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="portrait"><img src="assets/cast/lieutenant.png" alt="The lieutenant" onerror="this.remove()"></div>
-          <figcaption><b>The lieutenant</b><span>New to command, and everyone can tell.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="portrait"><img src="assets/cast/squad-leader.png" alt="The squad leader" onerror="this.remove()"></div>
-          <figcaption><b>The squad leader</b><span>Can turn any mission into a joke. Usually does.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="portrait"><img src="assets/cast/yeshiva.png" alt="The yeshiva student" onerror="this.remove()"></div>
-          <figcaption><b>The yeshiva student</b><span>Came by hitchhiking on Shabbat. Fights for the Land of Israel.</span></figcaption>
-        </figure>
-        <figure>
-          <div class="portrait"><img src="assets/cast/gunner.png" alt="The machine gunner" onerror="this.remove()"></div>
-          <figcaption><b>The machine gunner</b><span>Nobody wants to carry the MAG. Somebody has to.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="formats" aria-labelledby="formats-h">
-    <div class="inner">
-      <h2 id="formats-h">Series &amp; book</h2>
-      <div class="formats">
-        <div>
-          <h3>The animated series</h3>
-          <p>An hour of story in short episodes, in English, on YouTube.</p>
-        </div>
-        <div>
-          <h3>The book</h3>
-          <p>The full story, in English and in Hebrew.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="billing">
-    A Tal Groder story
-    <span class="title-line">Sergeant 3</span>
-    Written by Tal Groder &nbsp; Based on true events<br>
-    <small>An animated series and a book &nbsp; In English and Hebrew &nbsp; Coming 2027</small>
   </div>
-  <p class="legal">&copy; 2026 Tal Groder. All rights reserved.</p>
-</footer>
+
+  <h1>Sergeant 3</h1>
+  <p class="coming">COMING 2027</p>
+
+  <footer>&copy; 2026 Tal Groder</footer>
 
 <script>
-  // Show the real player only when the intro file actually loads.
   (function () {
-    var v = document.getElementById('intro');
-    var p = document.getElementById('player');
-    if (!v || !p) return;
-    v.addEventListener('loadedmetadata', function () { p.classList.add('has-video'); });
+    var v = document.getElementById('intro'), p = document.getElementById('player');
+    if (v && p) v.addEventListener('loadedmetadata', function () { p.classList.add('has-video'); });
   })();
 </script>
 </body>
