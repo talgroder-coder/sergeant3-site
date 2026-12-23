@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergeant 3</title>
-<meta name="description" content="Sergeant 3. A platoon sergeant's story of October 7 and the war that followed. Coming 2027.">
+<meta name="description" content="Sergeant 3, the story of Tal Groder. A platoon sergeant's story of October 7 and the war that followed. Coming 2027.">
 <meta property="og:title" content="Sergeant 3">
 <meta property="og:description" content="A platoon sergeant's story of October 7 and the war that followed. Coming 2027.">
 <meta name="theme-color" content="#1c2013">
@@ -28,7 +28,7 @@
   /* Vertical 9:16 intro. Put the file at assets/intro.mp4 (still frame: assets/intro-poster.jpg). */
   .player {
     position: relative;
-    height: min(68svh, calc((100vw - 2rem) * 16 / 9));
+    height: min(58svh, calc((100vw - 2rem) * 16 / 9));
     aspect-ratio: 9 / 16;
     background: #0f120a;
     border: 1px solid rgba(230,217,184,.15);
@@ -58,6 +58,22 @@
     line-height: .85;
     text-align: center;
   }
+  .credit {
+    margin: 0 0 -.4rem;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    letter-spacing: .16em;
+    color: var(--dust);
+  }
+  .logline {
+    margin: 0;
+    max-width: 34rem;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    line-height: 1.55;
+    color: var(--sand);
+    opacity: .9;
+  }
   .coming {
     margin: -.6rem 0 0;
     font-size: clamp(1.5rem, 3.5vw, 2.1rem);
@@ -82,8 +98,10 @@
     </div>
   </div>
 
+  <p class="credit">THE STORY OF TAL GRODER</p>
   <h1>Sergeant 3</h1>
   <p class="coming">COMING 2027</p>
+  <p class="logline">On October 7, a reserve sergeant leaves his family and leads a platoon of thirty strangers into war. A true story about responsibility, brotherhood, and finding something to laugh about when everything falls apart.</p>
 
   <footer>&copy; 2026 Tal Groder</footer>
 
