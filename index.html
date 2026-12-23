@@ -1,124 +1,45 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Sergeant 3</title>
-<meta name="description" content="Sergeant 3, the story of Tal Groder. A platoon sergeant's story of October 7 and the war that followed. Coming soon.">
-<meta property="og:title" content="Sergeant 3">
-<meta property="og:description" content="A platoon sergeant's story of October 7 and the war that followed. Coming soon.">
 <meta name="theme-color" content="#1c2013">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=League+Gothic&display=swap" rel="stylesheet">
 <style>
-  :root { --night: #1c2013; --sand: #e6d9b8; --dust: #a8996f; --tube: #3d8fcc; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--night); color: var(--sand); }
-  body {
-    min-height: 100svh;
-    display: flex; flex-direction: column; align-items: center; justify-content: safe center;
-    gap: 1.5rem;
-    padding: 2rem 1rem 1.5rem;
-    font-family: "League Gothic", "Arial Narrow", sans-serif;
-    background:
-      radial-gradient(70% 55% at 50% 45%, rgba(110,90,57,.35), transparent 70%),
-      var(--night);
-  }
-  /* Vertical 9:16 intro. Put the file at assets/intro.mp4 (still frame: assets/intro-poster.jpg). */
-  .player {
-    position: relative;
-    height: min(58svh, calc((100vw - 2rem) * 16 / 9));
-    aspect-ratio: 9 / 16;
-    background: #0f120a;
-    border: 1px solid rgba(230,217,184,.15);
-    box-shadow: 0 30px 80px rgba(0,0,0,.5);
-    overflow: hidden;
-  }
-  @media (max-width: 640px) {
-    body { padding-top: 1rem; }
-    .player { height: min(75svh, calc((100vw - 1.5rem) * 16 / 9)); }
-  }
-  .player video { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .player .soon {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
-    background: radial-gradient(80% 50% at 50% 55%, rgba(61,143,204,.14), transparent 70%), #0f120a;
-    color: var(--dust);
-  }
-  .player .ring {
-    width: 4.5rem; height: 4.5rem; border-radius: 50%;
-    border: 2px solid var(--sand); color: var(--sand); display: grid; place-items: center;
-  }
-  .player .ring svg { width: 1.8rem; height: 1.8rem; margin-left: .25rem; }
-  .player .soon span { font-size: 1.4rem; letter-spacing: .08em; }
-  .player.has-video .soon { display: none; }
-
-  h1 {
-    margin: 0;
-    font-family: "Big Shoulders Display", Impact, sans-serif;
-    font-weight: 900;
-    font-size: clamp(3rem, 9vw, 5.5rem);
-    line-height: .85;
-    text-align: center;
-  }
-  .credit {
-    margin: 0 0 -.4rem;
-    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
-    letter-spacing: .16em;
-    color: var(--dust);
-  }
-  .logline {
-    margin: 0;
-    max-width: 34rem;
-    text-align: center;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1rem, 2.2vw, 1.15rem);
-    line-height: 1.55;
-    color: var(--sand);
-    opacity: .9;
-  }
-  .logline .hook {
-    display: inline-block; margin-bottom: .35rem;
-    font-family: "League Gothic", "Arial Narrow", sans-serif; font-weight: 400;
-    font-size: 1.6em; letter-spacing: .04em; line-height: 1.1; color: var(--sand);
-  }
-  .coming {
-    margin: -.6rem 0 0;
-    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-    letter-spacing: .14em;
-    color: var(--sand);
-  }
-  .coming::before, .coming::after {
-    content: ""; display: inline-block; width: 2.2rem; height: 3px;
-    background: var(--tube); vertical-align: middle; margin: 0 .8rem;
-  }
-  footer { margin-top: auto; padding-top: 1rem; font-family: Georgia, serif; font-size: .8rem; color: var(--dust); }
-</style>
-</head>
+  html,body{margin:0;background:#1c2013;color:#e6d9b8}
+  body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:1rem;
+       font-family:Georgia,"Times New Roman",serif}
+  form{display:flex;flex-direction:column;align-items:center;gap:.9rem;width:min(18rem,100%)}
+  svg{width:2.2rem;height:2.2rem;color:#a8996f}
+  input{width:100%;padding:.8rem 1rem;font-size:1.1rem;text-align:center;letter-spacing:.2em;
+        background:#0f120a;color:#e6d9b8;border:1px solid rgba(230,217,184,.25);border-radius:4px}
+  input:focus{outline:2px solid #3d8fcc;outline-offset:2px}
+  button{width:100%;padding:.75rem;font-size:1rem;background:#e6d9b8;color:#1c2013;border:0;border-radius:4px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{min-height:1.2em;font-size:.9rem;color:#d9a27a;margin:0}
+</style></head>
 <body>
-  <div class="player" id="player">
-    <video id="intro" controls playsinline preload="metadata" poster="assets/intro-poster.jpg">
-      <source src="assets/intro.mp4" type="video/mp4">
-    </video>
-    <div class="soon" aria-hidden="true">
-      <div class="ring"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></div>
-      <span>Intro coming soon</span>
-    </div>
-  </div>
-
-  <p class="credit">THE STORY OF TAL GRODER</p>
-  <h1>Sergeant 3</h1>
-  <p class="coming">COMING SOON</p>
-  <p class="logline"><strong class="hook">Not the October 7th story you know.</strong><br>They taught me to fight. They didn't teach me how to build a platoon under fire, how to be a man when you feel crushed, or how to say goodbye. Some things you only learn in war. This is my October 7 story.</p>
-
-  <footer>&copy; 2026 Tal Groder</footer>
-
+<form id="f" autocomplete="off">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>
+  <label for="pw" style="position:absolute;left:-9999px">Password</label>
+  <input id="pw" type="password" inputmode="numeric" placeholder="Password" autofocus required>
+  <button id="go" type="submit">Enter</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
 <script>
-  (function () {
-    var v = document.getElementById('intro'), p = document.getElementById('player');
-    if (v && p) v.addEventListener('loadedmetadata', function () { p.classList.add('has-video'); });
-  })();
+const D={s:"OObH+kUeHPqb5r2r7k8Uvg==",i:"E72tYAS3lv7MF0/y",c:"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",n:600000};
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:D.n,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.i)},key,u(D.c));
+  return new TextDecoder().decode(pt);
+}
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=document.getElementById("go"),er=document.getElementById("err");
+  b.disabled=true;b.textContent="Opening…";er.textContent="";
+  try{const html=await open_(document.getElementById("pw").value);document.open();document.write(html);document.close();}
+  catch(_){er.textContent="Wrong password. Try again.";b.disabled=false;b.textContent="Enter";}
+});
 </script>
-</body>
-</html>
+</body></html>
